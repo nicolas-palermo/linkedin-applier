@@ -230,7 +230,8 @@ venv/
 
 # Project artifacts (per-user, never commit)
 applied.jsonl
-cvs/
+cvs/*
+!cvs/.gitkeep
 queries/*/profile.md   # per-query profile overrides may contain personal data
 .session/
 
