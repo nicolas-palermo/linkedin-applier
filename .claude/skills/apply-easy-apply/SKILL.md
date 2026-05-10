@@ -12,7 +12,8 @@ You drive the LinkedIn Easy Apply flow using `claude-in-chrome` tools.
 - The current tab is at the job posting URL.
 - `cv_pdf_path`: path to the prepared PDF (from `compose-cv`).
 - `profile_text`: profile.md.
-- `job_id`, `query_id`, `applied_log_path`.
+- `job_id`, `query_id`.
+- `dry_run`: boolean — when true, take a screenshot at the review step instead of submitting.
 
 ## Pipeline
 
@@ -81,15 +82,15 @@ Otherwise:
 - If confirmed → status `submitted`.
 - If not confirmed within 10s → status `error_submit_unconfirmed`.
 
-### 6. Append to applied.jsonl
+### 6. Return result
 
-Build the rich JSONL line per spec §5.3 schema. Append to `applied.jsonl` (use the
-Write tool with the file path; read-modify-write to ensure last line has trailing
-newline).
+Return a structured result to the caller (the job-applier subagent), including:
+- `status`: one of `submitted`, `dryrun_completed`, or an error code.
+- `screening_answers`: list of `{question, answer}` pairs collected during the modal steps.
+- `cover_letter_excerpt`: string or null (Easy Apply rarely has a cover letter field).
+- `cv_path`: the `cv_pdf_path` you uploaded.
 
-### 7. Return briefing
-
-Return the 5-line briefing string per the subagent's contract.
+The subagent will log to applied.jsonl.
 
 ## Pacing
 

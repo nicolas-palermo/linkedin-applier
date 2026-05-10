@@ -42,7 +42,7 @@ and exit with a confirmation message. (No loop runs.)
 
 ## Step 3: Discover candidates
 
-Invoke skill `search-linkedin-jobs` with `criteria_text` and `applied_set`. Returns
+Read `criteria_path` to get `criteria_text`. Invoke skill `search-linkedin-jobs` with `criteria_text` and `applied_set`. Returns
 up to 50 candidate dicts. If returns `error_login_wall`, abort with the abort message.
 
 ## Step 4: Apply loop

@@ -14,7 +14,7 @@ fields to profile/job context, fill, navigate, submit.
 - `cv_pdf_path`: PDF from `compose-cv`.
 - `profile_text`: profile.md.
 - `job_extract`: includes `company`, `title`, `description`.
-- `job_id`, `query_id`, `applied_log_path`, `dry_run`.
+- `job_id`, `query_id`, `dry_run`.
 
 ## Pipeline
 
@@ -74,24 +74,23 @@ Otherwise:
 - If confirmed → `submitted`.
 - Otherwise → `error_submit_unconfirmed`.
 
-### 6. Append to applied.jsonl
+### 6. Return result
 
-Build the rich JSONL line per spec §5.3 schema. Append to `applied_log_path` (read
-the file, ensure last line ends with newline, then write the new line + newline).
-Required fields: `job_id`, `query_id`, `timestamp` (ISO-8601 UTC), `url`, `company`,
-`title`, `location`, `salary_posted`, `apply_type`, `status`, `decision_reason`,
-`duration_seconds`. For `submitted` and `dryrun_completed` also include
-`screening_answers`, `cover_letter_excerpt`, `cv_path`. Omit those for skips/errors.
+Return a structured result to the caller (the job-applier subagent), including:
+- `status`: one of `submitted`, `dryrun_completed`, or an error code.
+- `screening_answers`: list of `{question, answer}` pairs collected while filling the form.
+- `cover_letter_excerpt`: string or null (first ~200 chars of cover letter if composed).
+- `cv_path`: the `cv_pdf_path` you uploaded.
 
-### 7. Return briefing
+The subagent will log to applied.jsonl.
 
-Return a 5-line string in the subagent's contract format:
+The briefing string returned to the subagent must use this format:
 
 ```
 [HH:MM] <emoji> <Company> — <Title> (<Location>)
   apply_type: external | salary: <posted_or_n/a>
   decision: <one-line reason>
-  screening: <count> qs[, eg "<sample>": <answer>]
+  screening: <count> qs, eg "<sample>": <answer>
   cover: <one-line excerpt or "n/a">
   job_id: <id> | url: <truncated URL>
 ```

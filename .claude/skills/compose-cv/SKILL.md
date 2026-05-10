@@ -51,7 +51,7 @@ The caller (the job-applier subagent) passes:
 
 - If `scripts/md_to_pdf.py` exits non-zero, attempt one retry. If it still fails,
   return `error_cv_render` with the stderr included so the caller can log it.
-- If `profile_path` does not exist, return `error_profile_missing`.
+- If `profile_path` does not exist, return `error_cv_render` with reason 'profile not found at <path>'.
 
 ## Output contract
 

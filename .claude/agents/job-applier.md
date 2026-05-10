@@ -23,8 +23,12 @@ The orchestrator passes a structured block with:
 
 1. **Read inputs**: load `profile_path` and `criteria_path` into memory.
 2. **Navigate**: use `mcp__claude-in-chrome__navigate` to go to `job_url`.
-   Detect login wall / CAPTCHA at any moment → return immediately with the
-   appropriate error status.
+   If the navigation tool itself returns an error (network failure, tab dead) → return
+   immediately with `error_navigate`. If the page loads but shows a login wall (URL
+   contains `/login` or password input present) → return `error_login_wall`. If a
+   CAPTCHA is present → return `error_captcha`. If the page returns a 404, says
+   "This job is no longer available", or the posting has been removed → set status
+   `skipped_unavailable` and jump to step 7.
 3. **Extract job metadata** via `read_page` / `get_page_text` into a `job_extract`
    dict with: `title`, `company`, `location`, `salary_posted` (parsed from the visible
    salary if shown, else `null`), `work_auth_required` (text mentions of
