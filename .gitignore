@@ -216,3 +216,24 @@ __marimo__/
 
 # Streamlit
 .streamlit/secrets.toml
+# Python
+__pycache__/
+*.pyc
+*.pyo
+.pytest_cache/
+.venv/
+venv/
+.env
+
+# macOS
+.DS_Store
+
+# Project artifacts (per-user, never commit)
+applied.jsonl
+cvs/
+queries/*/profile.md   # per-query profile overrides may contain personal data
+.session/
+
+# Editor
+.vscode/
+.idea/
